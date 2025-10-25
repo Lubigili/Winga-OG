@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/route/router.dart' as router;
-import 'package:shop/theme/app_theme.dart';
+import 'package:winga/route/route_constants.dart';
+import 'package:winga/route/router.dart' as router;
+import 'package:winga/theme/app_theme.dart';
 
 void main() {
   runApp(const MyApp());
 }
 
-// Thanks for using our template. You are using the free version of the template.
-// 🔗 Full template: https://theflutterway.gumroad.com/l/fluttershop
+// Winga - Tanzanian E-commerce Platform
+// The most trusted, transparent, and reliable platform to buy and sell online in Tanzania.
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -18,9 +18,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Shop Template by The Flutter Way',
+      title: 'Winga - Tanzanian E-commerce Platform',
       theme: AppTheme.lightTheme(context),
-      // Dark theme is inclided in the Full template
+      // Dark theme will be implemented in future updates
       themeMode: ThemeMode.light,
       onGenerateRoute: router.generateRoute,
       initialRoute: onbordingScreenRoute,

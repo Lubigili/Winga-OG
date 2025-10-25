@@ -1,0 +1,29 @@
+<svg width="360" height="360" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="360" height="360" rx="32" fill="#041A11"/>
+<rect x="60" y="80" width="240" height="200" rx="28" fill="#0B2A1B"/>
+<path d="M96 144C96 128.536 108.536 116 124 116H236C251.464 116 264 128.536 264 144V204C264 219.464 251.464 232 236 232H124C108.536 232 96 219.464 96 204V144Z" fill="#03140D"/>
+<rect x="120" y="140" width="136" height="28" rx="14" fill="#00A651"/>
+<rect x="120" y="184" width="92" height="28" rx="14" fill="#FDB813"/>
+<path d="M164 286L132 256L164 226" stroke="#00A651" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196 226L228 256L196 286" stroke="#FDB813" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#filter0_d_5)">
+<rect x="128" y="92" width="104" height="44" rx="22" fill="#00A651"/>
+</g>
+<path d="M152 110H208" stroke="#041A11" stroke-width="6" stroke-linecap="round"/>
+<path d="M206 214L292 158L292 198L230 238L206 214Z" fill="#00A651"/>
+<circle cx="96" cy="110" r="16" fill="#FDB813"/>
+<path d="M72 202L104 170" stroke="#00A651" stroke-width="12" stroke-linecap="round"/>
+<path d="M72 228L116 184" stroke="#FDB813" stroke-width="12" stroke-linecap="round"/>
+<defs>
+<filter id="filter0_d_5" x="112" y="82" width="136" height="76" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="6"/>
+<feGaussianBlur stdDeviation="8"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0178431 0 0 0 0 0.278765 0 0 0 0 0.157745 0 0 0 0.4 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_5"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_5" result="shape"/>
+</filter>
+</defs>
+</svg>

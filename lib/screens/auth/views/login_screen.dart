@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/route/route_constants.dart';
+import 'package:winga/constants.dart';
+import 'package:winga/route/route_constants.dart';
 
 import 'components/login_form.dart';
 
@@ -51,9 +51,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   SizedBox(
-                    height: size.height > 700
-                        ? size.height * 0.1
-                        : defaultPadding,
+                    height:
+                        size.height > 700 ? size.height * 0.1 : defaultPadding,
                   ),
                   ElevatedButton(
                     onPressed: () {
@@ -65,6 +64,16 @@ class _LoginScreenState extends State<LoginScreen> {
                       }
                     },
                     child: const Text("Log in"),
+                  ),
+                  const SizedBox(height: defaultPadding / 2),
+                  OutlinedButton(
+                    onPressed: () {
+                      Navigator.pushNamedAndRemoveUntil(
+                          context,
+                          entryPointScreenRoute,
+                          ModalRoute.withName(logInScreenRoute));
+                    },
+                    child: const Text("Continue as Guest"),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,

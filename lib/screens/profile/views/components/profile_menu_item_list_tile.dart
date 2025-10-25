@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shop/components/list_tile/divider_list_tile.dart';
+import 'package:winga/components/list_tile/divider_list_tile.dart';
 
 class ProfileMenuListTile extends StatelessWidget {
   const ProfileMenuListTile({
@@ -24,7 +24,7 @@ class ProfileMenuListTile extends StatelessWidget {
         height: 24,
         width: 24,
         colorFilter: ColorFilter.mode(
-          Theme.of(context).iconTheme.color!,
+          Theme.of(context).colorScheme.onSurface,
           BlendMode.srcIn,
         ),
       ),

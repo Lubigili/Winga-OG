@@ -81,11 +81,13 @@ class _ProductImagesState extends State<ProductImages> {
                                 : defaultPadding / 4),
                         child: CircleAvatar(
                           radius: 3,
-                          backgroundColor: Theme.of(context)
-                              .textTheme
-                              .bodyLarge!
-                              .color!
-                              .withOpacity(index == _currentPage ? 1 : 0.2),
+                          backgroundColor: index == _currentPage
+                              ? Theme.of(context).textTheme.bodyLarge!.color!
+                              : Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge!
+                                  .color!
+                                  .withValues(alpha: 0.2),
                         ),
                       ),
                     ),

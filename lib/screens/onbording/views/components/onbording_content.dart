@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-
-import '../../../../constants.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:winga/constants.dart';
 
 class OnbordingContent extends StatelessWidget {
   const OnbordingContent({
@@ -29,16 +29,20 @@ class OnbordingContent extends StatelessWidget {
 
         /// if you are using SVG then replace [Image.asset] with [SvgPicture.asset]
 
-        Image.asset(
-          image,
-          height: 250,
-        ),
+        image.endsWith('.svg')
+            ? SvgPicture.asset(
+                image,
+                height: 250,
+              )
+            : Image.asset(
+                image,
+                height: 250,
+              ),
         if (!isTextOnTop) const Spacer(),
         if (!isTextOnTop)
-          const OnbordTitleDescription(
-            title: "Find the item you’ve \nbeen looking for",
-            description:
-                "Here you’ll see rich varieties of goods, carefully classified for seamless browsing experience.",
+          OnbordTitleDescription(
+            title: title,
+            description: description,
           ),
 
         const Spacer(),

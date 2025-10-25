@@ -1,5 +1,5 @@
-name: shop
-description: FlutterShop is a premium E-commerce UI kit that you can use to build various e-commerce apps using Flutter that works on both Android & iOS. This kit contains 100+ nicely crafted minimal screens that cover everything you need for your shop app.
+name: winga
+description: Winga - Tanzanian E-commerce Platform. The most trusted, transparent, and reliable platform to buy and sell online in Tanzania. Built with Flutter for seamless mobile-first shopping experience.
 
 publish_to: "none"
 
@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
 
   cupertino_icons: ^1.0.2
   flutter_svg: ^2.0.10+1
@@ -20,6 +22,14 @@ dependencies:
   flutter_widget_from_html_core: ^0.15.1
   animations: ^2.0.11
   url_launcher: ^6.3.0
+  intl: ^0.20.2
+  http: ^1.2.1
+  shared_preferences: ^2.2.3
+  provider: ^6.1.2
+  # Additional packages for enhanced functionality
+  percent_indicator: ^4.2.3
+  image_picker: ^1.0.7
+  file_picker: ^8.0.0+1
 
 dev_dependencies:
   flutter_test:

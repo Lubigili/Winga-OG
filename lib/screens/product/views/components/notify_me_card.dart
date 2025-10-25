@@ -30,10 +30,9 @@ class NotifyMeCard extends StatelessWidget {
               color: isNotify
                   ? Colors.transparent
                   : Theme.of(context)
-                      .textTheme
-                      .bodyLarge!
-                      .color!
-                      .withOpacity(0.1),
+                      .colorScheme
+                      .onSurface
+                      .withValues(alpha: 0.1),
             ),
           ),
           child: Padding(
@@ -52,7 +51,8 @@ class NotifyMeCard extends StatelessWidget {
                     ),
                     child: SvgPicture.asset(
                       "assets/icons/Notification.svg",
-                      color: Colors.white,
+                      colorFilter:
+                          const ColorFilter.mode(Colors.white, BlendMode.srcIn),
                     ),
                   ),
                 ),
@@ -63,14 +63,14 @@ class NotifyMeCard extends StatelessWidget {
                     style: TextStyle(
                         color: isNotify
                             ? Colors.white
-                            : Theme.of(context).textTheme.bodyLarge!.color,
+                            : Theme.of(context).colorScheme.onSurface,
                         fontWeight: FontWeight.w500),
                   ),
                 ),
                 CupertinoSwitch(
                   onChanged: onChanged,
                   value: isNotify,
-                  activeColor: primaryMaterialColor.shade900,
+                  activeTrackColor: primaryMaterialColor.shade900,
                 )
               ],
             ),

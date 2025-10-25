@@ -1,4 +1,4 @@
-package com.example.shop
+package com.example.winga
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
-import '../../../../constants.dart';
+import 'package:winga/constants.dart';
 
 class SignUpForm extends StatelessWidget {
   const SignUpForm({
@@ -35,10 +34,9 @@ class SignUpForm extends StatelessWidget {
                   width: 24,
                   colorFilter: ColorFilter.mode(
                     Theme.of(context)
-                        .textTheme
-                        .bodyLarge!
-                        .color!
-                        .withOpacity(0.3),
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.3),
                     BlendMode.srcIn,
                   ),
                 ),
@@ -63,10 +61,9 @@ class SignUpForm extends StatelessWidget {
                   width: 24,
                   colorFilter: ColorFilter.mode(
                     Theme.of(context)
-                        .textTheme
-                        .bodyLarge!
-                        .color!
-                        .withOpacity(0.3),
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.3),
                     BlendMode.srcIn,
                   ),
                 ),

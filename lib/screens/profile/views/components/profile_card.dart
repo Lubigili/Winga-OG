@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shop/components/network_image_with_loader.dart';
-
-import '../../../../constants.dart';
+import 'package:winga/components/network_image_with_loader.dart';
+import 'package:winga/constants.dart';
 
 class ProfileCard extends StatelessWidget {
   const ProfileCard({
@@ -69,7 +68,10 @@ class ProfileCard extends StatelessWidget {
       trailing: isShowArrow
           ? SvgPicture.asset(
               "assets/icons/miniRight.svg",
-              color: Theme.of(context).iconTheme.color!.withOpacity(0.4),
+              colorFilter: ColorFilter.mode(
+                Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                BlendMode.srcIn,
+              ),
             )
           : null,
     );

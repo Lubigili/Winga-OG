@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:shop/theme/input_decoration_theme.dart';
-
-import '../../../constants.dart';
+import 'package:winga/theme/input_decoration_theme.dart';
+import 'package:winga/constants.dart';
 
 class LocationPermissonStoreAvailabilityScreen extends StatelessWidget {
   const LocationPermissonStoreAvailabilityScreen({super.key});
@@ -51,10 +50,10 @@ class LocationPermissonStoreAvailabilityScreen extends StatelessWidget {
                             child: SvgPicture.asset(
                               "assets/icons/Search.svg",
                               height: 24,
-                              color: Theme.of(context)
-                                  .inputDecorationTheme
-                                  .hintStyle!
-                                  .color,
+                              colorFilter: ColorFilter.mode(
+                                Theme.of(context).colorScheme.onSurface,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           ),
                         ),
@@ -77,7 +76,7 @@ class LocationPermissonStoreAvailabilityScreen extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w500,
-                          color: Theme.of(context).textTheme.bodyLarge!.color),
+                          color: Theme.of(context).colorScheme.onSurface),
                     ),
                     const SizedBox(height: defaultPadding),
                     const Text(

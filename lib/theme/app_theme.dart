@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:shop/theme/button_theme.dart';
-import 'package:shop/theme/input_decoration_theme.dart';
+import 'package:winga/theme/button_theme.dart';
+import 'package:winga/theme/input_decoration_theme.dart';
 
-import '../constants.dart';
+import 'package:winga/constants.dart';
 import 'checkbox_themedata.dart';
 import 'theme_data.dart';
 
@@ -31,5 +31,5 @@ class AppTheme {
     );
   }
 
-  // Dark theme is inclided in the Full template
+  // Dark theme will be implemented in future updates
 }

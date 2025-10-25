@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shop/route/screen_export.dart';
-
-import '../../../../constants.dart';
+import 'package:winga/route/screen_export.dart';
+import 'package:winga/constants.dart';
 
 class ExpansionCategory extends StatelessWidget {
   const ExpansionCategory({
@@ -18,14 +17,15 @@ class ExpansionCategory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExpansionTile(
-      iconColor: Theme.of(context).textTheme.bodyLarge!.color,
-      collapsedIconColor: Theme.of(context).textTheme.bodyMedium!.color,
+      iconColor: Theme.of(context).colorScheme.onSurface,
+      collapsedIconColor:
+          Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
       leading: SvgPicture.asset(
         svgSrc,
         height: 24,
         width: 24,
         colorFilter: ColorFilter.mode(
-          Theme.of(context).iconTheme.color!,
+          Theme.of(context).colorScheme.onSurface,
           BlendMode.srcIn,
         ),
       ),
@@ -33,7 +33,7 @@ class ExpansionCategory extends StatelessWidget {
         title,
         style: const TextStyle(fontSize: 14),
       ),
-      textColor: Theme.of(context).textTheme.bodyLarge!.color,
+      textColor: Theme.of(context).colorScheme.onSurface,
       childrenPadding: const EdgeInsets.only(left: defaultPadding * 3.5),
       children: List.generate(
         subCategory.length,

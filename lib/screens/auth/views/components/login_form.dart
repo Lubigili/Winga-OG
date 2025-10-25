@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
-import '../../../../constants.dart';
+import 'package:winga/constants.dart';
 
 class LogInForm extends StatelessWidget {
   const LogInForm({
@@ -35,10 +34,9 @@ class LogInForm extends StatelessWidget {
                   width: 24,
                   colorFilter: ColorFilter.mode(
                       Theme.of(context)
-                          .textTheme
-                          .bodyLarge!
-                          .color!
-                          .withOpacity(0.3),
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 77 / 255),
                       BlendMode.srcIn),
                 ),
               ),
@@ -62,10 +60,9 @@ class LogInForm extends StatelessWidget {
                   width: 24,
                   colorFilter: ColorFilter.mode(
                       Theme.of(context)
-                          .textTheme
-                          .bodyLarge!
-                          .color!
-                          .withOpacity(0.3),
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 77 / 255),
                       BlendMode.srcIn),
                 ),
               ),

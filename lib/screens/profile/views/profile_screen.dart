@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:shop/components/list_tile/divider_list_tile.dart';
-import 'package:shop/components/network_image_with_loader.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/route/screen_export.dart';
+import 'package:winga/components/list_tile/divider_list_tile.dart';
+import 'package:winga/components/network_image_with_loader.dart';
+import 'package:winga/constants.dart';
+import 'package:winga/route/screen_export.dart';
 
 import 'components/profile_card.dart';
 import 'components/profile_menu_item_list_tile.dart';
@@ -162,14 +162,17 @@ class ProfileScreen extends StatelessWidget {
               "assets/icons/Logout.svg",
               height: 24,
               width: 24,
-              colorFilter: const ColorFilter.mode(
-                errorColor,
+              colorFilter: ColorFilter.mode(
+                Theme.of(context).colorScheme.error,
                 BlendMode.srcIn,
               ),
             ),
-            title: const Text(
+            title: Text(
               "Log Out",
-              style: TextStyle(color: errorColor, fontSize: 14, height: 1),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.error,
+                  fontSize: 14,
+                  height: 1),
             ),
           )
         ],

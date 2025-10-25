@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import '../constants.dart';
+import 'package:winga/constants.dart';
 
 class DotIndicator extends StatelessWidget {
   const DotIndicator({

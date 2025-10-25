@@ -1,9 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:shop/screens/auth/views/components/sign_up_form.dart';
-import 'package:shop/route/route_constants.dart';
+import 'package:winga/screens/auth/views/components/sign_up_form.dart';
+import 'package:winga/route/route_constants.dart';
 
-import '../../../constants.dart';
+import 'package:winga/constants.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});

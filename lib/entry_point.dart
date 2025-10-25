@@ -1,8 +1,8 @@
 import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/route/screen_export.dart';
+import 'package:winga/constants.dart';
+import 'package:winga/route/screen_export.dart';
 
 class EntryPoint extends StatefulWidget {
   const EntryPoint({super.key});
@@ -16,41 +16,37 @@ class _EntryPointState extends State<EntryPoint> {
     HomeScreen(),
     DiscoverScreen(),
     BookmarkScreen(),
-    // EmptyCartScreen(), // if Cart is empty
     CartScreen(),
     ProfileScreen(),
+  ];
+  final List<_NavData> _navItems = const [
+    _NavData(icon: "assets/icons/Shop.svg", label: "Shop"),
+    _NavData(icon: "assets/icons/Category.svg", label: "Discover"),
+    _NavData(icon: "assets/icons/Bookmark.svg", label: "Bookmark"),
+    _NavData(icon: "assets/icons/Bag.svg", label: "Cart"),
+    _NavData(icon: "assets/icons/Profile.svg", label: "Profile"),
   ];
   int _currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
-    SvgPicture svgIcon(String src, {Color? color}) {
-      return SvgPicture.asset(
-        src,
-        height: 24,
-        colorFilter: ColorFilter.mode(
-            color ??
-                Theme.of(context).iconTheme.color!.withOpacity(
-                    Theme.of(context).brightness == Brightness.dark ? 0.3 : 1),
-            BlendMode.srcIn),
-      );
-    }
+    final theme = Theme.of(context);
+    final bool isDark = theme.brightness == Brightness.dark;
+    final Color navBackground = isDark ? const Color(0xFF14171C) : Colors.white;
 
     return Scaffold(
       appBar: AppBar(
-        // pinned: true,
-        // floating: true,
-        // snap: true,
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         leading: const SizedBox(),
         leadingWidth: 0,
         centerTitle: false,
-        title: SvgPicture.asset(
-          "assets/logo/Shoplon.svg",
-          colorFilter: ColorFilter.mode(
-              Theme.of(context).iconTheme.color!, BlendMode.srcIn),
-          height: 20,
-          width: 100,
+        title: const Text(
+          "Winga",
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: primaryColor,
+          ),
         ),
         actions: [
           IconButton(
@@ -61,8 +57,7 @@ class _EntryPointState extends State<EntryPoint> {
               "assets/icons/Search.svg",
               height: 24,
               colorFilter: ColorFilter.mode(
-                  Theme.of(context).textTheme.bodyLarge!.color!,
-                  BlendMode.srcIn),
+                  Theme.of(context).colorScheme.onSurface, BlendMode.srcIn),
             ),
           ),
           IconButton(
@@ -73,13 +68,11 @@ class _EntryPointState extends State<EntryPoint> {
               "assets/icons/Notification.svg",
               height: 24,
               colorFilter: ColorFilter.mode(
-                  Theme.of(context).textTheme.bodyLarge!.color!,
-                  BlendMode.srcIn),
+                  Theme.of(context).colorScheme.onSurface, BlendMode.srcIn),
             ),
           ),
         ],
       ),
-      // body: _pages[_currentIndex],
       body: PageTransitionSwitcher(
         duration: defaultDuration,
         transitionBuilder: (child, animation, secondAnimation) {
@@ -91,60 +84,127 @@ class _EntryPointState extends State<EntryPoint> {
         },
         child: _pages[_currentIndex],
       ),
-      bottomNavigationBar: Container(
-        padding: const EdgeInsets.only(top: defaultPadding / 2),
-        color: Theme.of(context).brightness == Brightness.light
-            ? Colors.white
-            : const Color(0xFF101015),
-        child: BottomNavigationBar(
-          currentIndex: _currentIndex,
-          onTap: (index) {
-            if (index != _currentIndex) {
-              setState(() {
-                _currentIndex = index;
-              });
-            }
-          },
-          backgroundColor: Theme.of(context).brightness == Brightness.light
-              ? Colors.white
-              : const Color(0xFF101015),
-          type: BottomNavigationBarType.fixed,
-          // selectedLabelStyle: TextStyle(color: primaryColor),
-          selectedFontSize: 12,
-          selectedItemColor: primaryColor,
-          unselectedItemColor: Colors.transparent,
-          items: [
-            BottomNavigationBarItem(
-              icon: svgIcon("assets/icons/Shop.svg"),
-              activeIcon: svgIcon("assets/icons/Shop.svg", color: primaryColor),
-              label: "Shop",
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            defaultPadding,
+            defaultPadding / 2,
+            defaultPadding,
+            defaultPadding,
+          ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: navBackground,
+              borderRadius: BorderRadius.circular(32),
+              boxShadow: [
+                BoxShadow(
+                  color: (isDark ? Colors.black : primaryColor).withValues(
+                    alpha: isDark ? 0.4 : 0.12,
+                  ),
+                  blurRadius: 32,
+                  offset: const Offset(0, 16),
+                ),
+              ],
             ),
-            BottomNavigationBarItem(
-              icon: svgIcon("assets/icons/Category.svg"),
-              activeIcon:
-                  svgIcon("assets/icons/Category.svg", color: primaryColor),
-              label: "Discover",
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: defaultPadding / 1.5,
+                horizontal: defaultPadding / 2,
+              ),
+              child: Row(
+                children: List.generate(
+                  _navItems.length,
+                  (index) => _buildNavItem(context, index, _navItems[index]),
+                ),
+              ),
             ),
-            BottomNavigationBarItem(
-              icon: svgIcon("assets/icons/Bookmark.svg"),
-              activeIcon:
-                  svgIcon("assets/icons/Bookmark.svg", color: primaryColor),
-              label: "Bookmark",
-            ),
-            BottomNavigationBarItem(
-              icon: svgIcon("assets/icons/Bag.svg"),
-              activeIcon: svgIcon("assets/icons/Bag.svg", color: primaryColor),
-              label: "Cart",
-            ),
-            BottomNavigationBarItem(
-              icon: svgIcon("assets/icons/Profile.svg"),
-              activeIcon:
-                  svgIcon("assets/icons/Profile.svg", color: primaryColor),
-              label: "Profile",
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
+
+  Widget _buildNavItem(BuildContext context, int index, _NavData item) {
+    final theme = Theme.of(context);
+    final bool isActive = _currentIndex == index;
+    final Color inactiveColor = theme.colorScheme.onSurface.withValues(
+      alpha: theme.brightness == Brightness.dark ? 0.7 : 0.6,
+    );
+
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(24),
+            onTap: () {
+              if (_currentIndex != index) {
+                setState(() {
+                  _currentIndex = index;
+                });
+              }
+            },
+            child: AnimatedContainer(
+              duration: defaultDuration,
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+              decoration: BoxDecoration(
+                color: isActive
+                    ? primaryColor
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedContainer(
+                    duration: defaultDuration,
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: isActive
+                          ? Colors.white.withValues(
+                              alpha: theme.brightness == Brightness.dark
+                                  ? 0.16
+                                  : 0.2,
+                            )
+                          : Colors.transparent,
+                      shape: BoxShape.circle,
+                    ),
+                    alignment: Alignment.center,
+                    child: SvgPicture.asset(
+                      item.icon,
+                      height: 22,
+                      colorFilter: ColorFilter.mode(
+                        isActive ? Colors.white : inactiveColor,
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  AnimatedDefaultTextStyle(
+                    duration: defaultDuration,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: isActive ? Colors.white : inactiveColor,
+                    ),
+                    child: Text(item.label),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavData {
+  const _NavData({required this.icon, required this.label});
+
+  final String icon;
+  final String label;
 }

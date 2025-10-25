@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:shop/components/dot_indicators.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/route/route_constants.dart';
+import 'package:winga/components/dot_indicators.dart';
+import 'package:winga/constants.dart';
+import 'package:winga/route/route_constants.dart';
 
 import 'components/onbording_content.dart';
 
@@ -18,38 +18,39 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
   int _pageIndex = 0;
   final List<Onbord> _onbordData = [
     Onbord(
-      image: "assets/Illustration/Illustration-0.png",
-      imageDarkTheme: "assets/Illustration/Illustration_darkTheme_0.png",
-      title: "Find the item you’ve \nbeen looking for",
+      image: "assets/Illustration/tanzania_onboarding_0_light.svg",
+      imageDarkTheme: "assets/Illustration/tanzania_onboarding_0_dark.svg",
+      title: "Discover Tanzanian \nproducts you'll love",
       description:
-          "Here you’ll see rich varieties of goods, carefully classified for seamless browsing experience.",
+          "Browse a wide variety of local and international products, carefully selected for Tanzanian shoppers.",
     ),
     Onbord(
-      image: "assets/Illustration/Illustration-1.png",
-      imageDarkTheme: "assets/Illustration/Illustration_darkTheme_1.png",
-      title: "Get those shopping \nbags filled",
+      image: "assets/Illustration/tanzania_onboarding_1_light.svg",
+      imageDarkTheme: "assets/Illustration/tanzania_onboarding_1_dark.svg",
+      title: "Shop with confidence \nand security",
       description:
-          "Add any item you want to your cart, or save it on your wishlist, so you don’t miss it in your future purchases.",
+          "Our escrow system ensures your money is protected until you receive and approve your order.",
     ),
     Onbord(
-      image: "assets/Illustration/Illustration-2.png",
-      imageDarkTheme: "assets/Illustration/Illustration_darkTheme_2.png",
-      title: "Fast & secure \npayment",
-      description: "There are many payment options available for your ease.",
+      image: "assets/Illustration/tanzania_onboarding_2_light.svg",
+      imageDarkTheme: "assets/Illustration/tanzania_onboarding_2_dark.svg",
+      title: "Pay with your \nfavorite method",
+      description:
+          "Use M-Pesa, Tigo Pesa, Airtel Money, or other local payment options for easy transactions.",
     ),
     Onbord(
-      image: "assets/Illustration/Illustration-3.png",
-      imageDarkTheme: "assets/Illustration/Illustration_darkTheme_3.png",
-      title: "Package tracking",
+      image: "assets/Illustration/tanzania_onboarding_3_light.svg",
+      imageDarkTheme: "assets/Illustration/tanzania_onboarding_3_dark.svg",
+      title: "Track your delivery",
       description:
-          "In particular, Shoplon can pack your orders, and help you seamlessly manage your shipments.",
+          "Winga partners with trusted local delivery services to ensure your package arrives safely and on time.",
     ),
     Onbord(
-      image: "assets/Illustration/Illustration-4.png",
-      imageDarkTheme: "assets/Illustration/Illustration_darkTheme_4.png",
-      title: "Nearby stores",
+      image: "assets/Illustration/tanzania_onboarding_4_light.svg",
+      imageDarkTheme: "assets/Illustration/tanzania_onboarding_4_dark.svg",
+      title: "Connect with sellers",
       description:
-          "Easily track nearby shops, browse through their items and get information about their prodcuts.",
+          "Chat directly with verified Tanzanian sellers to ask questions and get the best deals on products.",
     ),
   ];
 
@@ -75,14 +76,18 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
             children: [
               Align(
                 alignment: Alignment.centerRight,
-                child: TextButton(
+                child: IconButton(
                   onPressed: () {
                     Navigator.pushNamed(context, logInScreenRoute);
                   },
-                  child: Text(
-                    "Skip",
-                    style: TextStyle(
-                        color: Theme.of(context).textTheme.bodyLarge!.color),
+                  icon: SvgPicture.asset(
+                    "assets/icons/Close.svg",
+                    width: 24,
+                    height: 24,
+                    colorFilter: ColorFilter.mode(
+                      Theme.of(context).colorScheme.onSurface,
+                      BlendMode.srcIn,
+                    ),
                   ),
                 ),
               ),
